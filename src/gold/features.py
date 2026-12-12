@@ -277,6 +277,7 @@ def fit_and_apply_train_scaler(
     fill_medians: dict[str, float] = {}
     means: dict[str, float] = {}
     stds: dict[str, float] = {}
+    zero_var_cols: list[str] = []
     scaled_cols_data: dict[str, np.ndarray] = {}
 
     for col in CONTINUOUS_FEATURE_COLS:
@@ -289,14 +290,26 @@ def fit_and_apply_train_scaler(
         mu = float(df.loc[train_mask, col].mean())
         sigma = float(df.loc[train_mask, col].std(ddof=0))
         if not np.isfinite(sigma) or sigma < 1e-8:
-            sigma = 1.0
-        means[col] = mu
-        stds[col] = sigma
-        scaled_cols_data[f"scaled__{col}"] = ((df[col].to_numpy() - mu) / sigma).astype(np.float32)
+            # Zero-variance in train: zero out so models cannot extrapolate unlearned weights
+            zero_var_cols.append(col)
+            means[col] = mu
+            stds[col] = 0.0
+            scaled_cols_data[f"scaled__{col}"] = np.zeros(len(df), dtype=np.float32)
+        else:
+            means[col] = mu
+            stds[col] = sigma
+            scaled_cols_data[f"scaled__{col}"] = np.clip(
+                (df[col].to_numpy() - mu) / sigma, -10.0, 10.0
+            ).astype(np.float32)
 
     for col in BINARY_FEATURE_COLS:
         df[col] = df[col].fillna(0.0).astype(np.float32)
-        scaled_cols_data[f"scaled__{col}"] = df[col].to_numpy(dtype=np.float32)
+        b_std = float(df.loc[train_mask, col].std(ddof=0))
+        if not np.isfinite(b_std) or b_std < 1e-8:
+            zero_var_cols.append(col)
+            scaled_cols_data[f"scaled__{col}"] = np.zeros(len(df), dtype=np.float32)
+        else:
+            scaled_cols_data[f"scaled__{col}"] = df[col].to_numpy(dtype=np.float32)
 
     df = pd.concat([df, pd.DataFrame(scaled_cols_data, index=df.index)], axis=1)
 
@@ -307,6 +320,7 @@ def fit_and_apply_train_scaler(
         "binary_columns": list(BINARY_FEATURE_COLS),
         "all_feature_columns": list(ALL_FEATURE_COLS),
         "scaled_feature_columns": [f"scaled__{c}" for c in ALL_FEATURE_COLS],
+        "zero_variance_train_columns": zero_var_cols,
         "fill_medians": {k: round(v, 6) for k, v in fill_medians.items()},
         "means": {k: round(v, 6) for k, v in means.items()},
         "stds": {k: round(v, 6) for k, v in stds.items()},

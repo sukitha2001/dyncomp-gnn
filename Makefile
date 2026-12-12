@@ -38,9 +38,11 @@ gold:
 	$(PYTHON) -m src.gold.features --config $(CONFIG_PIPELINE)
 	$(PYTHON) -m src.gold.dca_graph --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL)
 
+TRAIN_ARGS ?=
+
 train:
-	$(PYTHON) -m src.models.baselines --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL)
-	$(PYTHON) -m src.models.dyncomp_gnn --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL)
+	OMP_NUM_THREADS=1 $(PYTHON) -m src.models.baselines --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL) $(TRAIN_ARGS)
+	OMP_NUM_THREADS=1 $(PYTHON) -m src.models.dyncomp_gnn --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL) $(TRAIN_ARGS)
 
 conformal:
 	$(PYTHON) -m src.models.conformal_aci --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL)
