@@ -13,7 +13,7 @@ paths:
   mlflow_dir: "mlruns"
 
 mlflow:
-  tracking_uri: "file:./mlruns"
+  tracking_uri: "sqlite:///mlruns/mlflow.db"
   experiment_name: "dyncomp-gnn"
 
 snapshots:
@@ -43,7 +43,8 @@ contracts:
       - "listing_id"
       - "date"
       - "available"
-      - "price"
+      - "minimum_nights"
+      - "maximum_nights"
     reviews:
       - "listing_id"
       - "id"

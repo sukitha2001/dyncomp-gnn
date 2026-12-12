@@ -72,14 +72,19 @@ def set_global_seed(seed: int = 42) -> int:
 
 
 def configure_mlflow(pipeline_cfg: dict[str, Any]) -> dict[str, str]:
-    """Configure local MLflow file-based tracking and return tracking metadata."""
+    """Configure local MLflow SQLite tracking and return tracking metadata."""
+    os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
     import mlflow
 
     mlflow_cfg = pipeline_cfg.get("mlflow", {})
-    raw_uri = mlflow_cfg.get("tracking_uri", "file:./mlruns")
+    raw_uri = mlflow_cfg.get("tracking_uri", "sqlite:///mlruns/mlflow.db")
     experiment_name = mlflow_cfg.get("experiment_name", "dyncomp-gnn")
 
-    if raw_uri.startswith("file:"):
+    if raw_uri.startswith("sqlite:///"):
+        db_path = Path(raw_uri.removeprefix("sqlite:///")).resolve()
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        tracking_uri = f"sqlite:///{db_path}"
+    elif raw_uri.startswith("file:"):
         local_path = Path(raw_uri.removeprefix("file:")).resolve()
         local_path.mkdir(parents=True, exist_ok=True)
         tracking_uri = local_path.as_uri()

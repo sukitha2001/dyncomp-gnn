@@ -49,4 +49,4 @@ test:
 	$(PYTHON) -m pytest
 
 mlflow-ui:
-	$(PYTHON) -m mlflow ui --backend-store-uri file:./mlruns --port 5000
+	$(PYTHON) -m mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db --port 5000
