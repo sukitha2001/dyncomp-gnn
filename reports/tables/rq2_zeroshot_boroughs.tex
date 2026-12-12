@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{RQ2: Zero-Shot Spatial Generalization on Unseen Held-Out London Boroughs.}
+\label{tab:rq2_zeroshot}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Borough Scope & Model & N & WAPE (\%) & MAE (GBP) & RMSE (GBP) & ACI Cov (\%) & ACI Winkler \\
+\midrule
+Camden (Central) & Naive Last-Price & 3336 & 22.54 & 58.49 & 136.01 & -- & -- \\
+Richmond upon Thames (Outer) & Naive Last-Price & 623 & 12.71 & 29.08 & 54.67 & -- & -- \\
+All Zero-Shot & Naive Last-Price & 3959 & 21.15 & 53.87 & 126.72 & -- & -- \\
+Camden (Central) & LightGBM (Spatial) & 3336 & 31.81 & 82.56 & 159.25 & 88.55 & 520.13 \\
+Richmond upon Thames (Outer) & LightGBM (Spatial) & 623 & 17.17 & 39.28 & 64.25 & 93.26 & 284.66 \\
+All Zero-Shot & LightGBM (Spatial) & 3959 & 29.74 & 75.75 & 148.39 & 89.29 & 483.08 \\
+Camden (Central) & GRU (No Graph) & 3336 & 32.49 & 84.32 & 157.59 & 89.24 & 526.47 \\
+Richmond upon Thames (Outer) & GRU (No Graph) & 623 & 16.89 & 38.64 & 62.93 & 90.37 & 309.29 \\
+All Zero-Shot & GRU (No Graph) & 3959 & 30.28 & 77.13 & 146.80 & 89.42 & 492.29 \\
+Camden (Central) & Static GATv2 (Geo) & 3336 & 35.51 & 92.15 & 170.77 & 88.97 & 548.30 \\
+Richmond upon Thames (Outer) & Static GATv2 (Geo) & 623 & 17.86 & 40.87 & 66.94 & 91.49 & 311.26 \\
+All Zero-Shot & Static GATv2 (Geo) & 3959 & 33.01 & 84.08 & 158.99 & 89.37 & 511.00 \\
+Camden (Central) & DynComp-GNN (Full) & 3336 & 35.59 & 92.37 & 172.08 & 88.91 & 545.89 \\
+Richmond upon Thames (Outer) & DynComp-GNN (Full) & 623 & 16.20 & 37.07 & 62.51 & 92.30 & 288.69 \\
+All Zero-Shot & DynComp-GNN (Full) & 3959 & 32.85 & 83.67 & 159.90 & 89.44 & 505.41 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Architectural Component Ablation Study (GRU, Static Geo, Geo+Struct, Symmetric vs. Asymmetric DCA).}
+\label{tab:ablations}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Ablation Variant & Val WAPE (\%) & Val Pinball (Log) & InDom ACI Cov (\%) & InDom ACI Winkler & ZeroShot ACI Cov (\%) & ZeroShot ACI Winkler \\
+\midrule
+(1) GRU Only (No Graph) & 17.77 & 0.04515 & 89.78 & 439.34 & 89.42 & 492.29 \\
+(2) Static Geo Graph (No GRU) & 17.70 & 0.04422 & 89.81 & 466.14 & 89.37 & 511.00 \\
+(3) Geo + Struct Graph + GRU & 17.64 & 0.04438 & 89.80 & 459.16 & 89.42 & 496.45 \\
+(4) Symmetric DCA + RDSS + GRU & 17.55 & 0.04435 & 89.80 & 443.85 & 89.37 & 484.62 \\
+(5) Full Asymmetric DCA + RDSS + GRU & 17.60 & 0.04400 & 89.79 & 464.33 & 89.44 & 505.41 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

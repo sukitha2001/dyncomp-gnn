@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{RQ1: Predictive Accuracy and Diebold-Mariano Tests Across Baselines and DynComp-GNN.}
+\label{tab:rq1_accuracy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Val WAPE (\%) & Val MAE (GBP) & DM vs DynComp (Val) & Test WAPE (\%) & Test MAE (GBP) & Test RMSE (GBP) & DM vs DynComp (Test) \\
+\midrule
+Naive Last-Price & 20.77 & 53.41 & -11.07*** & 20.14 & 46.21 & 122.42 & +63.90*** \\
+Naive Rolling Anchor & 27.23 & 70.04 & -19.86*** & 21.95 & 50.38 & 130.83 & +32.81*** \\
+Ridge (Spatial) & 18.86 & 48.50 & -5.99*** & 31.50 & 72.27 & 155.99 & -1.43 \\
+LASSO (Spatial) & 18.95 & 48.72 & -6.26*** & 27.58 & 63.29 & 139.78 & +27.75*** \\
+LightGBM (Spatial) & 17.64 & 45.37 & -0.24 & 28.15 & 64.58 & 151.46 & +27.66*** \\
+XGBoost (Spatial) & 17.25 & 44.37 & +2.08* & 28.90 & 66.30 & 154.41 & +22.11*** \\
+LSTM (No Graph) & 17.75 & 45.65 & -0.91 & 27.75 & 63.68 & 144.32 & +30.67*** \\
+GRU (No Graph) & 17.77 & 45.69 & -0.99 & 27.82 & 63.83 & 143.72 & +30.07*** \\
+Static GATv2 (Geo) & 17.70 & 45.51 & -1.03 & 30.91 & 70.91 & 167.73 & +7.89*** \\
+DynComp-GNN (Full) & 17.60 & 45.27 & Ref & 31.31 & 71.85 & 170.69 & Ref \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

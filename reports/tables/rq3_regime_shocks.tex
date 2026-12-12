@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{RQ3: Regime and Shock Tail-Error Robustness (Static GATv2 vs. DynComp-GNN).}
+\label{tab:rq3_regimes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Regime & Model & N & WAPE (\%) & MAE (GBP) & P90 Abs Err (GBP) & ACI Cov (\%) & ACI Winkler & DM Winkler (Dyn vs Sta) \\
+\midrule
+Normal Market & Static GATv2 & 23759 & 29.80 & 70.39 & 171.59 & 89.65 & 485.81 & -- \\
+Normal Market & DynComp-GNN & 23759 & 30.28 & 71.51 & 174.94 & 89.81 & 481.34 & -3.55*** \\
+High-Demand (Top 25\% Pressure) & Static GATv2 & 10840 & 25.63 & 57.07 & 133.78 & 92.77 & 381.77 & -- \\
+High-Demand (Top 25\% Pressure) & DynComp-GNN & 10840 & 25.48 & 56.73 & 132.57 & 92.66 & 381.18 & -0.43 \\
+Sentiment-Shock (Top 25\% RDSS Shift) & Static GATv2 & 10608 & 40.04 & 88.18 & 211.22 & 87.28 & 506.91 & -- \\
+Sentiment-Shock (Top 25\% RDSS Shift) & DynComp-GNN & 10608 & 40.79 & 89.83 & 214.30 & 86.89 & 510.75 & +2.05* \\
+Extreme Price-Tail (Top 10\% Jump) & Static GATv2 & 4247 & 88.07 & 263.10 & 577.63 & 33.60 & 1777.94 & -- \\
+Extreme Price-Tail (Top 10\% Jump) & DynComp-GNN & 4247 & 86.42 & 258.20 & 564.23 & 37.20 & 1712.64 & -8.31*** \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

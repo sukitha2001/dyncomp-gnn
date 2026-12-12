@@ -1,0 +1,414 @@
+{
+  "layer": "phase6_4rq_evaluation",
+  "elapsed_sec": 426.63,
+  "seed": 42,
+  "exported_tables": [
+    "reports/tables/rq1_accuracy.csv",
+    "reports/tables/rq1_accuracy.tex",
+    "reports/tables/rq2_zeroshot_boroughs.csv",
+    "reports/tables/rq2_zeroshot_boroughs.tex",
+    "reports/tables/rq3_regime_shocks.csv",
+    "reports/tables/rq3_regime_shocks.tex",
+    "reports/tables/rq4_uncertainty_calibration.csv",
+    "reports/tables/rq4_uncertainty_calibration.tex",
+    "reports/tables/ablation_summary.csv",
+    "reports/tables/ablation_summary.tex"
+  ],
+  "exported_figures": [
+    "reports/figures/fig1_aci_coverage_over_time.png",
+    "reports/figures/fig2_ablation_comparison.png",
+    "reports/figures/fig3_dca_rewiring_and_regimes.png",
+    "reports/figures/fig4_zeroshot_borough_transfer.png"
+  ],
+  "significance": {
+    "rq1_dm": {
+      "Naive Last-Price": {
+        "val_dm_ae": {
+          "n": 5580,
+          "mean_loss_a": 45.265049,
+          "mean_loss_b": 53.408215,
+          "mean_diff_a_minus_b": -8.143165,
+          "dm_stat": -11.0696,
+          "p_value": 3.456365186020337e-28,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        },
+        "test_in_domain_dm_ae": {
+          "n": 42432,
+          "mean_loss_a": 71.853781,
+          "mean_loss_b": 46.206918,
+          "mean_diff_a_minus_b": 25.646863,
+          "dm_stat": 63.9004,
+          "p_value": 0.0,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      },
+      "Naive Rolling Anchor": {
+        "val_dm_ae": {
+          "n": 5580,
+          "mean_loss_a": 45.265049,
+          "mean_loss_b": 70.036794,
+          "mean_diff_a_minus_b": -24.771745,
+          "dm_stat": -19.8627,
+          "p_value": 6.929691573972009e-85,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        },
+        "test_in_domain_dm_ae": {
+          "n": 42432,
+          "mean_loss_a": 71.853781,
+          "mean_loss_b": 50.376565,
+          "mean_diff_a_minus_b": 21.477216,
+          "dm_stat": 32.8055,
+          "p_value": 4.08273501578213e-233,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      },
+      "Ridge (Spatial)": {
+        "val_dm_ae": {
+          "n": 5580,
+          "mean_loss_a": 45.265049,
+          "mean_loss_b": 48.501455,
+          "mean_diff_a_minus_b": -3.236405,
+          "dm_stat": -5.9932,
+          "p_value": 2.18699510116535e-09,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        },
+        "test_in_domain_dm_ae": {
+          "n": 42432,
+          "mean_loss_a": 71.853781,
+          "mean_loss_b": 72.272535,
+          "mean_diff_a_minus_b": -0.418753,
+          "dm_stat": -1.4274,
+          "p_value": 0.1534607755533997,
+          "significant_0_05": false,
+          "stars": "",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        }
+      },
+      "LASSO (Spatial)": {
+        "val_dm_ae": {
+          "n": 5580,
+          "mean_loss_a": 45.265049,
+          "mean_loss_b": 48.723316,
+          "mean_diff_a_minus_b": -3.458266,
+          "dm_stat": -6.2577,
+          "p_value": 4.19734268798294e-10,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        },
+        "test_in_domain_dm_ae": {
+          "n": 42432,
+          "mean_loss_a": 71.853781,
+          "mean_loss_b": 63.292617,
+          "mean_diff_a_minus_b": 8.561164,
+          "dm_stat": 27.7516,
+          "p_value": 5.318334074585709e-168,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      },
+      "LightGBM (Spatial)": {
+        "val_dm_ae": {
+          "n": 5580,
+          "mean_loss_a": 45.265049,
+          "mean_loss_b": 45.3743,
+          "mean_diff_a_minus_b": -0.109251,
+          "dm_stat": -0.2434,
+          "p_value": 0.8077171852636621,
+          "significant_0_05": false,
+          "stars": "",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        },
+        "test_in_domain_dm_ae": {
+          "n": 42432,
+          "mean_loss_a": 71.853781,
+          "mean_loss_b": 64.584231,
+          "mean_diff_a_minus_b": 7.26955,
+          "dm_stat": 27.6605,
+          "p_value": 6.361506832833126e-167,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      },
+      "XGBoost (Spatial)": {
+        "val_dm_ae": {
+          "n": 5580,
+          "mean_loss_a": 45.265049,
+          "mean_loss_b": 44.368424,
+          "mean_diff_a_minus_b": 0.896625,
+          "dm_stat": 2.0797,
+          "p_value": 0.03759901277777154,
+          "significant_0_05": true,
+          "stars": "*",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        },
+        "test_in_domain_dm_ae": {
+          "n": 42432,
+          "mean_loss_a": 71.853781,
+          "mean_loss_b": 66.301345,
+          "mean_diff_a_minus_b": 5.552437,
+          "dm_stat": 22.1083,
+          "p_value": 1.06898449348864e-107,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      },
+      "LSTM (No Graph)": {
+        "val_dm_ae": {
+          "n": 5580,
+          "mean_loss_a": 45.265049,
+          "mean_loss_b": 45.650147,
+          "mean_diff_a_minus_b": -0.385097,
+          "dm_stat": -0.9062,
+          "p_value": 0.3648939693414825,
+          "significant_0_05": false,
+          "stars": "",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        },
+        "test_in_domain_dm_ae": {
+          "n": 42432,
+          "mean_loss_a": 71.853781,
+          "mean_loss_b": 63.679923,
+          "mean_diff_a_minus_b": 8.173859,
+          "dm_stat": 30.6657,
+          "p_value": 2.7990700554829685e-204,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      },
+      "GRU (No Graph)": {
+        "val_dm_ae": {
+          "n": 5580,
+          "mean_loss_a": 45.265049,
+          "mean_loss_b": 45.690012,
+          "mean_diff_a_minus_b": -0.424963,
+          "dm_stat": -0.9872,
+          "p_value": 0.3235891654684761,
+          "significant_0_05": false,
+          "stars": "",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        },
+        "test_in_domain_dm_ae": {
+          "n": 42432,
+          "mean_loss_a": 71.853781,
+          "mean_loss_b": 63.831836,
+          "mean_diff_a_minus_b": 8.021945,
+          "dm_stat": 30.0736,
+          "p_value": 1.2575432363601634e-196,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      },
+      "Static GATv2 (Geo)": {
+        "val_dm_ae": {
+          "n": 5580,
+          "mean_loss_a": 45.265049,
+          "mean_loss_b": 45.514756,
+          "mean_diff_a_minus_b": -0.249706,
+          "dm_stat": -1.0257,
+          "p_value": 0.30508649654950054,
+          "significant_0_05": false,
+          "stars": "",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        },
+        "test_in_domain_dm_ae": {
+          "n": 42432,
+          "mean_loss_a": 71.853781,
+          "mean_loss_b": 70.914105,
+          "mean_diff_a_minus_b": 0.939676,
+          "dm_stat": 7.8851,
+          "p_value": 3.2164833861844166e-15,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      }
+    },
+    "rq3_regime_dm": {
+      "Normal Market": {
+        "dm_winkler_dyn_vs_static": {
+          "n": 23759,
+          "mean_loss_a": 481.336512,
+          "mean_loss_b": 485.809167,
+          "mean_diff_a_minus_b": -4.472655,
+          "dm_stat": -3.5489,
+          "p_value": 0.000387629916532706,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a"
+        },
+        "dm_ae_dyn_vs_static": {
+          "n": 23759,
+          "mean_loss_a": 71.513726,
+          "mean_loss_b": 70.386842,
+          "mean_diff_a_minus_b": 1.126884,
+          "dm_stat": 6.8774,
+          "p_value": 6.244629517669928e-12,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      },
+      "High-Demand (Top 25% Pressure)": {
+        "dm_winkler_dyn_vs_static": {
+          "n": 10840,
+          "mean_loss_a": 381.175152,
+          "mean_loss_b": 381.769311,
+          "mean_diff_a_minus_b": -0.594159,
+          "dm_stat": -0.4323,
+          "p_value": 0.6654999814888323,
+          "significant_0_05": false,
+          "stars": "",
+          "better_model": "model_a"
+        },
+        "dm_ae_dyn_vs_static": {
+          "n": 10840,
+          "mean_loss_a": 56.727673,
+          "mean_loss_b": 57.07231,
+          "mean_diff_a_minus_b": -0.344637,
+          "dm_stat": -1.83,
+          "p_value": 0.06727914653843764,
+          "significant_0_05": false,
+          "stars": "",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        }
+      },
+      "Sentiment-Shock (Top 25% RDSS Shift)": {
+        "dm_winkler_dyn_vs_static": {
+          "n": 10608,
+          "mean_loss_a": 510.747747,
+          "mean_loss_b": 506.908816,
+          "mean_diff_a_minus_b": 3.838931,
+          "dm_stat": 2.05,
+          "p_value": 0.04038752827245511,
+          "significant_0_05": true,
+          "stars": "*",
+          "better_model": "model_b"
+        },
+        "dm_ae_dyn_vs_static": {
+          "n": 10608,
+          "mean_loss_a": 89.828031,
+          "mean_loss_b": 88.183042,
+          "mean_diff_a_minus_b": 1.644988,
+          "dm_stat": 6.2117,
+          "p_value": 5.438369027312415e-10,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_b",
+          "loss_type": "ae"
+        }
+      },
+      "Extreme Price-Tail (Top 10% Jump)": {
+        "dm_winkler_dyn_vs_static": {
+          "n": 4247,
+          "mean_loss_a": 1712.644018,
+          "mean_loss_b": 1777.93916,
+          "mean_diff_a_minus_b": -65.295142,
+          "dm_stat": -8.3106,
+          "p_value": 1.2678073104123824e-16,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a"
+        },
+        "dm_ae_dyn_vs_static": {
+          "n": 4247,
+          "mean_loss_a": 258.201931,
+          "mean_loss_b": 263.10431,
+          "mean_diff_a_minus_b": -4.902379,
+          "dm_stat": -7.9954,
+          "p_value": 1.6515819592158866e-15,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a",
+          "loss_type": "ae"
+        }
+      }
+    },
+    "rq4_winkler_dm": {
+      "test_in_domain": {
+        "aci_vs_raw_winkler_dm": {
+          "n": 42432,
+          "mean_loss_a": 464.327677,
+          "mean_loss_b": 504.47528,
+          "mean_diff_a_minus_b": -40.147603,
+          "dm_stat": -17.4609,
+          "p_value": 4.926733206988009e-68,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a"
+        },
+        "aci_vs_cqr_winkler_dm": {
+          "n": 42432,
+          "mean_loss_a": 464.327677,
+          "mean_loss_b": 502.275619,
+          "mean_diff_a_minus_b": -37.947942,
+          "dm_stat": -16.7929,
+          "p_value": 4.399926744282757e-63,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a"
+        }
+      },
+      "test_zero_shot": {
+        "aci_vs_raw_winkler_dm": {
+          "n": 3959,
+          "mean_loss_a": 505.413934,
+          "mean_loss_b": 551.212994,
+          "mean_diff_a_minus_b": -45.79906,
+          "dm_stat": -5.5845,
+          "p_value": 2.501794206040689e-08,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a"
+        },
+        "aci_vs_cqr_winkler_dm": {
+          "n": 3959,
+          "mean_loss_a": 505.413934,
+          "mean_loss_b": 548.649332,
+          "mean_diff_a_minus_b": -43.235398,
+          "dm_stat": -5.3542,
+          "p_value": 9.08134677865428e-08,
+          "significant_0_05": true,
+          "stars": "***",
+          "better_model": "model_a"
+        }
+      }
+    }
+  },
+  "mlflow_run_id": "6d08d4e15da74c039352c4e59750e590"
+}

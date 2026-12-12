@@ -1,0 +1,7 @@
+Evaluation Split,Calibration Method,Coverage (%),Target Gap (%),MPIW (GBP),Winkler Score,DM Winkler (ACI vs Method)
+In-Domain (31 Boroughs),(6a) Raw Uncalibrated Quantiles,76.48,13.52,229.95,504.48,-17.46***
+In-Domain (31 Boroughs),(6b) Static CQR,76.96,13.04,231.98,502.28,-16.79***
+In-Domain (31 Boroughs),(6c) CQR + Online ACI (Ours),89.79,0.21,342.38,464.33,Ref
+Zero-Shot (Camden + Richmond),(6a) Raw Uncalibrated Quantiles,71.31,18.69,265.57,551.21,-5.58***
+Zero-Shot (Camden + Richmond),(6b) Static CQR,71.68,18.32,267.84,548.65,-5.35***
+Zero-Shot (Camden + Richmond),(6c) CQR + Online ACI (Ours),89.44,0.56,400.92,505.41,Ref

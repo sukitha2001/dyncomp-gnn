@@ -47,8 +47,10 @@ train:
 conformal:
 	$(PYTHON) -m src.models.conformal_aci --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL)
 
+EVAL_ARGS ?=
+
 eval:
-	$(PYTHON) -m src.eval.ablations --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL)
+	OMP_NUM_THREADS=1 $(PYTHON) -m src.eval.ablations --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL) $(EVAL_ARGS)
 
 test:
 	$(PYTHON) -m pytest
