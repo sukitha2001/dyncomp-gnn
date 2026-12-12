@@ -3,10 +3,13 @@
 rdss:
   model_name: "cardiffnlp/twitter-roberta-base-sentiment-latest"
   batch_size: 64
-  max_length: 256
+  max_length: 192
   device: "auto"  # "auto" resolves to mps / cuda / cpu
   decay_half_life_days: 90.0
   shrinkage_prior_strength: 5.0  # Controls lambda_i^(t) shrinkage toward borough x room_type prior
+  max_review_age_days: 365       # Ignore reviews >365d old (weight < 2^-4.05 at 90d half-life)
+  max_reviews_per_listing: 10    # Cap most recent reviews per listing per snapshot for tractable inference
+  checkpoint_every_n: 5000       # Persist sentiment cache to Parquet incrementally
   cache_file: "data/silver/review_sentiment_cache.parquet"
 
 dca_graph:

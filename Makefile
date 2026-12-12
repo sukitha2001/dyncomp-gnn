@@ -26,9 +26,12 @@ raw-check:
 bronze:
 	$(PYTHON) -m src.bronze.ingest --config $(CONFIG_PIPELINE)
 
+RDSS_ARGS ?=
+
 silver:
 	$(PYTHON) -m src.silver.clean_panel --config $(CONFIG_PIPELINE)
-	$(PYTHON) -m src.silver.rdss_sentiment --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL)
+	$(PYTHON) -m src.silver.rdss_sentiment --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL) $(RDSS_ARGS)
+	$(PYTHON) -m src.eval.spatial_diag --pipeline-config $(CONFIG_PIPELINE) --model-config $(CONFIG_MODEL)
 
 gold:
 	$(PYTHON) -m src.gold.splits --config $(CONFIG_PIPELINE)
