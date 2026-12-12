@@ -1,0 +1,63 @@
+# DynComp-GNN Model, Graph, Sentiment, and Conformal Calibration Hyperparameters
+
+rdss:
+  model_name: "cardiffnlp/twitter-roberta-base-sentiment-latest"
+  batch_size: 64
+  max_length: 256
+  device: "auto"  # "auto" resolves to mps / cuda / cpu
+  decay_half_life_days: 90.0
+  shrinkage_prior_strength: 5.0  # Controls lambda_i^(t) shrinkage toward borough x room_type prior
+  cache_file: "data/silver/review_sentiment_cache.parquet"
+
+dca_graph:
+  k_neighbors: 15
+  max_radius_km: 5.0
+  sigma_d_km: 1.5           # Geographic Gaussian kernel bandwidth
+  gamma: 1.0                # Sentiment divergence decay coefficient
+  same_room_type_weight: 1.0
+  diff_room_type_weight: 0.25
+  capacity_sigma: 2.0       # Structural capacity similarity bandwidth (accommodates)
+  include_asymmetric_edges: true
+
+dyncomp_gnn:
+  encoder_type: "gatv2"     # "gatv2" or "sage"
+  hidden_dim: 64
+  num_layers: 2
+  gat_heads: 4
+  dropout: 0.15
+  gru_hidden_dim: 64
+  gru_layers: 1
+  seq_len: 6
+  quantiles: [0.05, 0.50, 0.95]
+  neighbor_loader:
+    num_neighbors: [15, 10]
+    batch_size: 1024
+    num_workers: 0
+  training:
+    lr: 0.001
+    weight_decay: 0.0001
+    epochs: 50
+    early_stopping_patience: 8
+    grad_clip_norm: 1.0
+
+baselines:
+  ridge_alpha: 1.0
+  lasso_alpha: 0.01
+  lightgbm:
+    n_estimators: 500
+    learning_rate: 0.05
+    num_leaves: 63
+    subsample: 0.8
+    colsample_bytree: 0.8
+  xgboost:
+    n_estimators: 500
+    learning_rate: 0.05
+    max_depth: 6
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+conformal_aci:
+  alpha: 0.10               # Nominal miscoverage rate (0.10 => 90% prediction intervals)
+  eta: 0.01                 # Online Adaptive Conformal Inference step size
+  alpha_min: 0.005
+  alpha_max: 0.50

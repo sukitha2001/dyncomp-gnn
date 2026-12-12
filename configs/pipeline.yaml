@@ -1,0 +1,70 @@
+# DynComp-GNN Pipeline Configuration
+# Paths, snapshot discovery, geographic contracts, cleaning thresholds, and split definitions.
+
+project:
+  name: "dyncomp-gnn"
+  seed: 42
+
+paths:
+  raw_dir: "data/raw"
+  bronze_dir: "data/bronze"
+  silver_dir: "data/silver"
+  gold_dir: "data/gold"
+  mlflow_dir: "mlruns"
+
+mlflow:
+  tracking_uri: "file:./mlruns"
+  experiment_name: "dyncomp-gnn"
+
+snapshots:
+  # Leave empty to auto-discover all YYYY-MM-DD directories under data/raw/,
+  # or specify an explicit chronologically sorted list of snapshot dates.
+  dates: []
+  expected_tables:
+    - "listings"
+    - "calendar"
+    - "reviews"
+
+contracts:
+  london_bounds:
+    lat_min: 51.28
+    lat_max: 51.70
+    lon_min: -0.52
+    lon_max: 0.34
+  required_columns:
+    listings:
+      - "id"
+      - "latitude"
+      - "longitude"
+      - "neighbourhood_cleansed"
+      - "room_type"
+      - "price"
+    calendar:
+      - "listing_id"
+      - "date"
+      - "available"
+      - "price"
+    reviews:
+      - "listing_id"
+      - "id"
+      - "date"
+      - "comments"
+
+cleaning:
+  price_gbp_min: 10.0
+  price_gbp_max: 5000.0
+  zombie_filter:
+    min_consecutive_flat_days: 60
+    max_availability_changes: 0
+
+splits:
+  # Forecast horizon in snapshots/days for t -> t + delta
+  horizon_days: 30
+  # Rolling-origin temporal split proportions/windows (refined once full snapshot range is loaded)
+  min_train_snapshots: 1
+  val_snapshots: 1
+  test_snapshots: 1
+  # Zero-shot spatial hold-out London boroughs (1 central + 1 outer) strictly excluded from training
+  zero_shot_holdout_boroughs:
+    - "Camden"
+    - "Richmond upon Thames"

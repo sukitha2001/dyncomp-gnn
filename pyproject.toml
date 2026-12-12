@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dyncomp-gnn"
+version = "0.1.0"
+description = "Conformalized Sentiment-Aware Evolving Graph Neural Networks for Inductive Short-Term Rental Price Forecasting"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "duckdb>=1.1.0",
+    "pyarrow>=17.0.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "scikit-learn>=1.5.0",
+    "pyyaml>=6.0.1",
+    "mlflow>=2.16.0",
+    "tqdm>=4.66.0",
+    "matplotlib>=3.9.0",
+    "statsmodels>=0.14.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.3.0",
+    "torch-geometric>=2.5.0",
+    "transformers>=4.44.0",
+    "lightgbm>=4.5.0",
+    "xgboost>=2.1.0",
+]
+spatial = [
+    "libpysal>=4.12.0",
+    "esda>=2.6.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
+all = [
+    "dyncomp-gnn[ml,spatial,dev]",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
